@@ -8,8 +8,7 @@ import net.fabricmc.loader.api.FabricLoader;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.dispenser.FlintAndSteelDispenseItemBehavior;
-import net.minecraft.core.dispenser.ShearsDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
@@ -26,7 +25,6 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Repairable;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 
 import org.vulpixel.menderman.api.component.MendermanDataComponents;
@@ -82,6 +80,7 @@ public interface EquipMiscItems {
             .component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY)
             .repairable(ItemTags.WOODEN_TOOL_MATERIALS)
             .equippableUnswappable(EquipmentSlot.OFFHAND)
+            .dispensed(DispenseBehaviorIds.EQUIPMENT)
             .delayedComponent(DataComponents.BLOCKS_ATTACKS, context -> new BlocksAttacks(
                     0.25F,
                     1.0F,
@@ -95,10 +94,12 @@ public interface EquipMiscItems {
     );
     Item BRONZE_SHEARS = register(EquipMiscItemIds.BRONZE_SHEARS, ShearsItem::new, new Item.Properties()
             .durability(831)
-            .component(DataComponents.TOOL, ShearsItem.createToolProperties())
+            .delayedComponent(DataComponents.TOOL, ShearsItem::createToolProperties)
+            .dispensed(DispenseBehaviorIds.SHEARS)
     );
     Item FLINT_AND_BRONZE = register(EquipMiscItemIds.FLINT_AND_BRONZE, FlintAndSteelItem::new, new Item.Properties()
             .durability(213)
+            .dispensed(DispenseBehaviorIds.FLINT_AND_STEEL)
     );
     Item BRONZE_KNIFE = EquipMisc.FARMERS_DELIGHT_INSTALLED
             ? register(EquipMiscItemIds.BRONZE_KNIFE, KnifeItem::new, ModItems.knifeItem(EquipMiscMaterials.BRONZE_TOOL))
@@ -139,8 +140,5 @@ public interface EquipMiscItems {
                 builder.set(MendermanDataComponents.REPAIR_REQUIREMENTS.get(), new RepairRequirements(1));
             });
         });
-
-        DispenserBlock.registerBehavior(BRONZE_SHEARS, new ShearsDispenseItemBehavior());
-        DispenserBlock.registerBehavior(FLINT_AND_BRONZE, new FlintAndSteelDispenseItemBehavior());
     }
 }

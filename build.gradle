@@ -64,12 +64,12 @@ dependencies {
 
 	implementation include("maven.modrinth:lootinj:${project.lootinj_version}")
 
-    implementation("maven.modrinth:farmers-delight-refabricated:${project.fdrf_version}") {
+    compileOnly("maven.modrinth:farmers-delight-refabricated:${project.fdrf_version}") {
         exclude(group: "net.fabricmc")
     }
 
 	implementation "cc.cassian.rrv:reliable-recipe-viewer-fabric:${project.rrv_version}+${project.minecraft_version}"
-	implementation "maven.modrinth:menderman:${project.menderman_version}"
+	compileOnly "maven.modrinth:menderman:${project.menderman_version}"
 }
 
 processResources {

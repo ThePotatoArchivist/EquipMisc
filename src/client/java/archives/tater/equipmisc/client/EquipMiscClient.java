@@ -5,10 +5,10 @@ import archives.tater.equipmisc.client.render.item.model.TexturedShieldModelRend
 import archives.tater.equipmisc.registry.EquipMiscComponents;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 
-import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 
@@ -20,12 +20,12 @@ public class EquipMiscClient implements ClientModInitializer {
     @Override
 	public void onInitializeClient() {
 		// This entrypoint is suitable for setting up client-specific logic, such as rendering.
-        SpecialModelRenderers.ID_MAPPER.put(EquipMisc.id("shield"), TexturedShieldModelRenderer.Unbaked.CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, EquipMisc.id("shield"), TexturedShieldModelRenderer.Unbaked.CODEC);
         ItemComponentTooltipProviderRegistry.addBefore(DataComponents.TRIM, EquipMiscComponents.CHAINMAIL_UPGRADE);
-        ModelLoadingPlugin.register(pluginContext -> {
-            pluginContext.modifyItemModelOnLoad().register((model, context) ->
-                    AdditionalTrimModel.modifyModel(context.itemId(), model)
-            );
-        });
+//        ModelLoadingPlugin.register(pluginContext -> {
+//            pluginContext.modifyItemModelOnLoad().register((model, context) ->
+//                    AdditionalTrimModel.modifyModel(context.itemId(), model)
+//            );
+//        });
 	}
 }

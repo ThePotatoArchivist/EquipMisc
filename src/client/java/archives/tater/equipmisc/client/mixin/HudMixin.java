@@ -68,7 +68,7 @@ public abstract class HudMixin {
 
     @ModifyArg(
             method = "extractAirBubbles",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"),
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"),
             index = 3
     )
     private int shiftRows(int x, @Share("posIndex") LocalIntRef posIndex) {
