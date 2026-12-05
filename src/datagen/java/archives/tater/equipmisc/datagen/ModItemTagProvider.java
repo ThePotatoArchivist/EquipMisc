@@ -96,7 +96,6 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
         builder(IGNITER_TOOLS).add(FLINT_AND_BRONZE);
         builder(SHEAR_TOOLS).add(BRONZE_SHEARS);
         builder(commonTag("tools/knife")).add(BRONZE_KNIFE);
-        builder(ARMORS).add(BRONZE_HELMET, BRONZE_CHESTPLATE, BRONZE_LEGGINGS, BRONZE_BOOTS);
         builder(INGOTS).addTag(BRONZE_INGOTS);
         builder(RAW_MATERIALS).addTag(BRONZE_RAW_MATERIALS);
         builder(BRONZE_INGOTS).add(BRONZE_INGOT);
