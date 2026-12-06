@@ -3,6 +3,7 @@ package archives.tater.equipmisc.client;
 import archives.tater.equipmisc.EquipMisc;
 import archives.tater.equipmisc.client.render.item.model.TexturedShieldModelRenderer;
 import archives.tater.equipmisc.registry.EquipMiscComponents;
+import archives.tater.modelwrapper.api.ModifyItemModel;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
@@ -22,10 +23,6 @@ public class EquipMiscClient implements ClientModInitializer {
 		// This entrypoint is suitable for setting up client-specific logic, such as rendering.
         Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, EquipMisc.id("shield"), TexturedShieldModelRenderer.Unbaked.CODEC);
         ItemComponentTooltipProviderRegistry.addBefore(DataComponents.TRIM, EquipMiscComponents.CHAINMAIL_UPGRADE);
-//        ModelLoadingPlugin.register(pluginContext -> {
-//            pluginContext.modifyItemModelOnLoad().register((model, context) ->
-//                    AdditionalTrimModel.modifyModel(context.itemId(), model)
-//            );
-//        });
+        ModifyItemModel.register(AdditionalTrimModel::modifyModel);
 	}
 }
